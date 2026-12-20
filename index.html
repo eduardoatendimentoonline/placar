@@ -426,24 +426,24 @@
       html { scroll-behavior: smooth; }
       body { overflow-x: clip; }
       button, summary, label, input { touch-action: manipulation; }
-      main { padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
-      section[id], .people[id] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); }
+      main { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+      section[id], .people[id] { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
 
       .options-btn {
         position: fixed; z-index: 41;
-        top: calc(12px + env(safe-area-inset-top, 0px));
-        right: max(16px, env(safe-area-inset-right, 0px));
-        min-height: 56px; min-width: 56px; padding: 10px 18px;
-        border-radius: 14px; border: 2px solid var(--amber);
+        top: calc(6px + env(safe-area-inset-top, 0px));
+        right: max(6px, env(safe-area-inset-right, 0px));
+        min-height: 40px; min-width: 0; padding: 6px 10px;
+        border-radius: 10px; border: 2px solid var(--amber);
         background: var(--footer-bg); color: var(--footer-ink);
-        font-size: 19px; font-weight: 700; line-height: 1;
+        font-size: 15px; font-weight: 700; line-height: 1;
         box-shadow: var(--shadow);
       }
-      .options-btn .dots { color: var(--amber); font-size: 24px; vertical-align: -2px; margin-right: 6px; }
+      .options-btn .dots { color: var(--amber); font-size: 18px; vertical-align: -2px; margin-right: 3px; }
       .options-menu {
         position: fixed; z-index: 40;
-        top: calc(76px + env(safe-area-inset-top, 0px));
-        right: max(16px, env(safe-area-inset-right, 0px));
+        top: calc(52px + env(safe-area-inset-top, 0px));
+        right: max(6px, env(safe-area-inset-right, 0px));
         width: min(340px, calc(100vw - 32px));
         max-height: calc(100dvh - 160px - env(safe-area-inset-top, 0px));
         overflow-y: auto; overscroll-behavior: contain;
@@ -485,7 +485,7 @@
       @media (max-width: 340px) {
         .summary { flex-wrap: wrap; }
         .summary-total { text-align: left; }
-        .options-btn { padding: 10px 12px; font-size: 17px; }
+        .options-btn { padding: 6px 9px; font-size: 14px; }
         .qty-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         .product-price input { width: 76px; }
         .count-box { min-width: 56px; }
@@ -502,26 +502,26 @@
       body { padding-bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       footer.total-bar {
         left: auto;
-        right: max(10px, env(safe-area-inset-right, 0px));
-        bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        right: max(6px, env(safe-area-inset-right, 0px));
+        bottom: calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         width: auto; padding: 0; background: transparent;
       }
       .total-bar-inner {
         max-width: none; margin: 0;
-        display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+        display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
       }
       .total-handle {
-        width: auto; min-height: 48px; padding: 8px 16px;
+        width: auto; min-height: 40px; padding: 5px 11px;
         border-radius: 999px; border: 2px solid var(--amber);
         background: var(--footer-bg); color: var(--footer-ink);
         box-shadow: var(--shadow); touch-action: manipulation;
-        justify-content: center; gap: 10px;
+        justify-content: center; gap: 6px;
       }
       .total-handle .grip { display: none; }
-      .compact-line { font-size: 16px; }
-      .compact-line strong { color: var(--amber); }
+      .compact-line { font-size: 14px; }
+      .compact-line strong { color: var(--amber); font-size: 20px; }
       .compact-line .falta { display: none; }
-      .handle-label { font-size: 20px; }
+      .handle-label { font-size: 16px; }
       .total-details {
         order: -1;
         width: min(320px, calc(100vw - 28px));
