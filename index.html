@@ -536,6 +536,80 @@
         background: transparent; color: var(--footer-ink);
         font-size: 17px; font-weight: 700; padding: 10px 14px;
       }
+
+      /* ---------- Conta individual + quantidade com − e + ----------
+       * Na Soma por pessoa o nome é tocável e abre a conta da pessoa.
+       * Quantidade não se escolhe numa fileira de números: é o número
+       * atual no meio, com − de um lado e + do outro, botões grandes. */
+      .sums-name-btn {
+        display: block; min-height: 48px; margin: -6px 0 0 -8px; padding: 6px 8px;
+        background: none; border: none; border-radius: 10px; color: var(--ink);
+        font-size: 19px; font-weight: 700; text-align: left; overflow-wrap: anywhere;
+      }
+      .sums-name-btn .open-hint { color: var(--amber-strong); font-weight: 700; white-space: nowrap; }
+      .sums-name-btn:active { background: var(--highlight); }
+
+      .stepper { display: flex; align-items: stretch; gap: 10px; }
+      .stepper-btn {
+        flex: 0 0 64px; min-height: 60px; border-radius: 14px;
+        border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+        font-size: 34px; font-weight: 700; line-height: 1;
+      }
+      .stepper-btn.plus { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+      .stepper-num {
+        flex: 1 1 auto; min-width: 56px; display: flex; align-items: center; justify-content: center;
+        border: 2px solid var(--line); border-radius: 14px; background: var(--surface);
+        font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+        font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+      }
+      .qty-stepper { margin-bottom: 12px; }
+
+      .person-account {
+        position: fixed; inset: 0; z-index: 45; overflow-y: auto;
+        overscroll-behavior: contain; background: var(--bg); color: var(--ink);
+        padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+          calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))
+          max(16px, env(safe-area-inset-left, 0px));
+      }
+      .person-account[hidden] { display: none; }
+      .person-account-inner { max-width: 640px; margin: 0 auto; }
+      .btn-back-account {
+        min-height: 52px; padding: 8px 18px; margin-bottom: 14px;
+        border-radius: 12px; border: 2px solid var(--amber);
+        background: var(--footer-bg); color: var(--footer-ink);
+        font-size: 18px; font-weight: 700;
+      }
+      .pa-head { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+      .pa-head.paid { border-color: var(--green); border-width: 2px; }
+      .pa-name { font-size: 30px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+      .pa-due { color: var(--muted); font-size: 17px; margin-top: 6px; }
+      .pa-due strong { color: var(--amber-strong); font-size: 34px; font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; line-height: 1; vertical-align: -4px; font-variant-numeric: tabular-nums; }
+      .pa-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .pa-row:last-of-type { border-bottom: none; }
+      .pa-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+      .pa-product { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+      .pa-line { color: var(--muted); font-size: 15px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+      .pa-line strong { color: var(--ink); font-size: 19px; }
+      .pa-shared-line { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+      .pa-shared-line:last-of-type { border-bottom: none; }
+      .pa-shared-line .detail { color: var(--muted); font-size: 15px; }
+      .pa-shared-line strong { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+      .pa-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .pa-actions .btn-paid { flex: 1 1 200px; min-height: 58px; font-size: 18px; }
+      .pa-actions .btn-tool { flex: 1 1 200px; }
+      .pa-totals {
+        position: sticky; bottom: 0; margin-top: 16px;
+        background: var(--footer-bg); color: var(--footer-ink);
+        border: 2px solid var(--amber); border-radius: 16px; padding: 12px 16px;
+        display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 17px;
+      }
+      .pa-totals strong { font-family: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-size: 26px; line-height: 1; vertical-align: -3px; font-variant-numeric: tabular-nums; }
+      .pa-totals .falta strong { color: var(--amber); }
+      @media (max-width: 340px) {
+        .stepper-btn { flex-basis: 56px; }
+        .pa-row-top { flex-wrap: wrap; }
+        .pa-line { text-align: left; }
+      }
     </style>
   </head>
   <body>
@@ -700,7 +774,8 @@
         <details id="helpDetails">
           <summary>Ajuda</summary>
           <ul>
-            <li><strong>Marcar:</strong> toque em <strong>+ Adicionar</strong> no cartão da pessoa, escolha o produto e a quantidade. Para tirar, use <strong>− Retirar</strong>.</li>
+            <li><strong>Marcar:</strong> toque em <strong>+ Adicionar</strong> no cartão da pessoa, escolha o produto e ajuste a quantidade com os botões <strong>−</strong> e <strong>+</strong>. Para tirar, use <strong>− Retirar</strong>.</li>
+            <li><strong>Conta de uma pessoa:</strong> na <strong>Soma por pessoa</strong>, toque no nome dela para abrir a conta individual: cada produto tem <strong>−</strong> número <strong>+</strong>, e cada toque já atualiza o total dela e o da mesa, salvando sozinho. Toque em <strong>Voltar</strong> para retornar à conta geral.</li>
             <li><strong>Confirmar:</strong> confira a frase que mostra como a conta fica e toque em <strong>Confirmar</strong>. Nada muda antes disso, e cada passo confirmado é salvo sozinho, na hora — sem botão de salvar.</li>
             <li><strong>Errou?</strong> Toque em <strong>Desfazer</strong> para voltar a última marcação.</li>
             <li><strong>Quem pagou:</strong> toque em <strong>Marcar como pagou</strong> no cartão da pessoa. O botãozinho de totais no canto inferior direito mostra o total, e tocando nele você vê o já pago e o que falta.</li>
@@ -753,6 +828,10 @@
         </div>
       </div>
     </footer>
+
+    <section class="person-account" id="personAccount" aria-label="Conta individual" hidden>
+      <div class="person-account-inner" id="personAccountInner"></div>
+    </section>
 
     <div class="overlay" id="overlay">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalBox"></div>
@@ -1325,6 +1404,9 @@
         var tapLocked = false, lockTimer = null;
         var flashId = null, flashTimer = null;
         var pending = null; // {kind, personId, productId, qty}
+        var individualPersonId = null; // conta individual aberta (pelo nome na Soma)
+        var personAccount = document.getElementById("personAccount");
+        var personAccountInner = document.getElementById("personAccountInner");
 
         function escapeHtml(s) {
           return String(s).replace(/[&<>"']/g, function (c) {
@@ -1619,9 +1701,10 @@
           // Soma por pessoa, aberta por produto
           var sumsList = document.getElementById("sumsList");
           var sumsEmpty = document.getElementById("sumsEmpty");
-          document.getElementById("sumsSub").textContent = state.service
+          document.getElementById("sumsSub").textContent = (state.service
             ? "Conta aberta por produto, com os 10% de serviço no total de cada pessoa."
-            : "Conta aberta por produto, sem taxa de serviço.";
+            : "Conta aberta por produto, sem taxa de serviço.") +
+            " Toque no nome para abrir a conta da pessoa.";
           var sumsAccountNote = document.getElementById("sumsAccountNote");
           if (state.accountNote && state.accountNote.trim()) {
             sumsAccountNote.textContent = "Obs. da conta: " + state.accountNote.trim();
@@ -1656,9 +1739,10 @@
               }
               return (
                 "<li>" +
-                  '<div class="who"><div class="name">' + escapeHtml(p.name) +
+                  '<div class="who"><button type="button" class="sums-name-btn" data-open-person="' + p.id + '"' +
+                    ' aria-label="Abrir a conta de ' + escapeHtml(p.name) + '">' + escapeHtml(p.name) +
                     '<span class="status-tag ' + (p.paid ? "paid" : "due") + '">' +
-                      (p.paid ? "já pagou ✓" : "falta pagar") + "</span></div>" +
+                      (p.paid ? "já pagou ✓" : "falta pagar") + '</span> <span class="open-hint" aria-hidden="true">›</span></button>' +
                   '<div class="person-note" data-sums-note-for="' + p.id + '"' +
                     (p.note && p.note.trim() ? "" : ' style="display:none"') + ">" +
                     (p.note && p.note.trim() ? "Obs.: " + escapeHtml(p.note.trim()) : "") + "</div>" +
@@ -1694,6 +1778,13 @@
           undoBtn.disabled = !state.undo;
           undoBtn.textContent = state.undo ? "Desfazer: " + state.undo.label : "Desfazer última marcação";
 
+          // Conta individual aberta acompanha cada mudança na hora
+          // (sem reconstruir enquanto ele digita a observação dela).
+          if (individualPersonId &&
+              !(document.activeElement && document.activeElement.id === "paNoteInput")) {
+            renderPersonAccount(true);
+          }
+
           if (activeNoteId) {
             var noteInput = peopleList.querySelector('[data-note-for="' + activeNoteId + '"]');
             if (noteInput) {
@@ -1716,6 +1807,141 @@
             var c = peopleList.querySelector('[data-person-card="' + id + '"]');
             if (c) c.classList.remove("flash");
           }, 3000);
+        }
+
+        /* ---------- Conta individual (nome na Soma por pessoa) ---------- */
+
+        function openPersonAccount(personId) {
+          if (!findPerson(personId)) return;
+          individualPersonId = personId;
+          personAccount.hidden = false;
+          renderPersonAccount(false);
+          personAccount.scrollTop = 0;
+          var backBtn = personAccountInner.querySelector("[data-pa-back]");
+          if (backBtn) backBtn.focus({ preventScroll: true });
+        }
+        function closePersonAccount() {
+          individualPersonId = null;
+          personAccount.hidden = true;
+          personAccountInner.innerHTML = "";
+        }
+        function renderPersonAccount(preserveScroll) {
+          if (!individualPersonId) return;
+          var person = findPerson(individualPersonId);
+          if (!person) { closePersonAccount(); return; }
+          var scrollTop = preserveScroll ? personAccount.scrollTop : 0;
+          var due = dueFor(person);
+          var table = tableDue();
+          var paidInfo = paidTotals();
+          var sharedDetail = personSharedDetail(person);
+          var hasAny = personItemCount(person) > 0 || sharedDetail.length > 0;
+          var paidTime = "";
+          if (person.paid && person.paidAt) {
+            try { paidTime = " " + new Date(person.paidAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { paidTime = ""; }
+          }
+          var dueHtml = due.missingPrice
+            ? "informe o preço de todos os produtos marcados"
+            : !hasAny
+              ? (person.paid ? "pagou (nada marcado)" : "nada marcado ainda")
+              : person.paid
+                ? "pagou <strong>" + money(due.total) + "</strong>" + (state.service ? " (com 10%)" : "")
+                : "deve <strong>" + money(due.total) + "</strong>" + (state.service ? " (com 10%)" : "");
+          var serviceLine = state.service && hasAny && !due.missingPrice
+            ? '<div class="pa-line" style="text-align:left;margin-top:4px">Subtotal ' + money(due.subtotal) +
+              " + 10% de serviço " + money(round2(due.total - due.subtotal)) + "</div>"
+            : "";
+
+          var productRows = state.products.length
+            ? state.products.map(function (prod) {
+                var qty = countOf(person, prod.id);
+                var price = parsePriceValue(prod.price);
+                var line = price === null
+                  ? "preço não informado"
+                  : money(price) + " cada" + (qty > 0 ? " · <strong>" + money(qty * price) + "</strong>" : "");
+                return (
+                  '<div class="pa-row">' +
+                    '<div class="pa-row-top">' +
+                      '<div class="pa-product">' + escapeHtml(prod.name) + "</div>" +
+                      '<div class="pa-line">' + line + "</div>" +
+                    "</div>" +
+                    '<div class="stepper" role="group" aria-label="Quantidade de ' + escapeHtml(prod.name) +
+                      " para " + escapeHtml(person.name) + '">' +
+                      '<button type="button" class="stepper-btn" data-pa-step="-1" data-product="' + prod.id + '"' +
+                        (qty === 0 ? " disabled" : "") +
+                        ' aria-label="Tirar 1 ' + escapeHtml(prod.name) + " de " + escapeHtml(person.name) + '">−</button>' +
+                      '<div class="stepper-num" aria-live="polite" aria-label="Quantidade atual">' + qty + "</div>" +
+                      '<button type="button" class="stepper-btn plus" data-pa-step="1" data-product="' + prod.id + '"' +
+                        ' aria-label="Adicionar 1 ' + escapeHtml(prod.name) + " para " + escapeHtml(person.name) + '">+</button>' +
+                    "</div>" +
+                  "</div>"
+                );
+              }).join("")
+            : '<p class="none" style="color:var(--muted)">Nenhum produto ainda. Volte e adicione o primeiro na seção Produtos.</p>';
+
+          var sharedHtml = sharedDetail.length
+            ? '<section class="panel" aria-label="Itens compartilhados de ' + escapeHtml(person.name) + '">' +
+                '<h2 class="section-title">Compartilhados</h2>' +
+                sharedDetail.map(function (d) {
+                  var label = (d.product ? d.product.name : "?") + " compartilhado";
+                  var detail = d.entry.qty + " ÷ " + d.entry.participants.length + " pessoas" +
+                    (d.total === null ? "" : " · total " + money(d.total));
+                  return '<div class="pa-shared-line"><div>' + escapeHtml(label) +
+                    '<div class="detail">' + escapeHtml(detail) + "</div></div>" +
+                    "<strong>" + (d.share === null ? "preço não informado" : money(d.share)) + "</strong></div>";
+                }).join("") +
+              "</section>"
+            : "";
+
+          personAccountInner.innerHTML =
+            '<button type="button" class="btn-back-account" data-pa-back>← Voltar</button>' +
+            '<div class="pa-head' + (person.paid ? " paid" : "") + '">' +
+              '<div class="pa-name">' + escapeHtml(person.name) +
+                '<span class="status-tag ' + (person.paid ? "paid" : "due") + '">' +
+                  (person.paid ? "já pagou ✓" + paidTime : "falta pagar") + "</span></div>" +
+              '<div class="pa-due">' + dueHtml + "</div>" + serviceLine +
+              '<label class="note-label">Observação' +
+                '<input class="note-input" id="paNoteInput" type="text" autocomplete="off" maxlength="80" ' +
+                  'placeholder="Ex.: pagou no Pix, sem gelo, chegou depois" ' +
+                  'value="' + escapeHtml(person.note || "") + '" ' +
+                  'aria-label="Observação de ' + escapeHtml(person.name) + '" />' +
+              "</label>" +
+            "</div>" +
+            '<section class="panel" aria-label="Itens de ' + escapeHtml(person.name) + '">' +
+              '<h2 class="section-title">Conta de ' + escapeHtml(person.name.split(" ")[0]) + "</h2>" +
+              '<p class="sub">Toque em + para adicionar 1 e em − para tirar 1. Cada toque já atualiza os totais e salva sozinho.</p>' +
+              productRows +
+            "</section>" +
+            sharedHtml +
+            '<div class="pa-actions">' +
+              '<button type="button" class="btn-paid' + (person.paid ? " is-paid" : "") + '" data-pa-paid>' +
+                (person.paid ? "Desfazer pagamento" : "Marcar que já pagou") + "</button>" +
+              '<button type="button" class="btn-tool" data-pa-undo' + (state.undo ? "" : " disabled") + ">" +
+                (state.undo ? "Desfazer: " + escapeHtml(state.undo.label) : "Desfazer última marcação") + "</button>" +
+            "</div>" +
+            '<div class="pa-totals" aria-live="polite">' +
+              "<span>Total da mesa <strong>" + (table.missingPrice ? "R$ —" : money(table.total)) + "</strong></span>" +
+              '<span class="falta">Falta pagar <strong>' + (paidInfo.missingPrice ? "R$ —" : money(paidInfo.due)) + "</strong></span>" +
+            "</div>";
+          personAccount.scrollTop = scrollTop;
+        }
+        // + / − direto na conta individual: aplica na hora, com histórico,
+        // desfazer e salvamento automático, igual a uma marcação confirmada.
+        function adjustPersonItem(productId, delta) {
+          var person = findPerson(individualPersonId);
+          var product = findProduct(productId);
+          if (!person || !product) return;
+          var current = countOf(person, product.id);
+          var result = current + delta;
+          if (result < 0) return;
+          var label = (delta > 0 ? "+1 " : "−1 ") + product.name + " · " + person.name +
+            " (" + current + " → " + result + ")" +
+            (person.paid ? " · selo Pagou removido" : "");
+          snapshotUndo(label, false);
+          person.items[product.id] = result;
+          if (person.paid) { person.paid = false; person.paidAt = null; }
+          pushHistory(label);
+          saveState(label);
+          render(); // atualiza mesa, soma e a própria conta individual
         }
 
         function snapshotUndo(label, includeProducts) {
@@ -1785,10 +2011,13 @@
               " · " + escapeHtml(person.name.split(" ")[0]) + " tem " + qty + "</small></button>";
           }).join("");
 
-          var qtyButtons = "";
-          for (var q = 1; q <= 10; q++) {
-            qtyButtons += '<button type="button" class="qty-btn" data-qty="' + q + '">' + q + "</button>";
-          }
+          // Quantidade com − e +: o número fica no meio e ele vai tocando.
+          var qtyStepper =
+            '<div class="stepper qty-stepper" role="group" aria-label="Quantidade">' +
+              '<button type="button" class="stepper-btn" data-qty-step="-1" aria-label="Diminuir a quantidade">−</button>' +
+              '<div class="stepper-num" id="qtyStepperNum" aria-live="polite">1</div>' +
+              '<button type="button" class="stepper-btn plus" data-qty-step="1" aria-label="Aumentar a quantidade">+</button>' +
+            "</div>";
 
           var divideHtml = "";
           if (isAdd && state.people.length >= 2) {
@@ -1813,8 +2042,8 @@
             '<p class="modal-sub">Escolha o produto e a quantidade. Nada muda até você confirmar.</p>' +
             '<p class="step-label">1. Produto</p>' +
             '<div class="product-grid" role="group" aria-label="Produto">' + productButtons + "</div>" +
-            '<p class="step-label">2. Quantidade</p>' +
-            '<div class="qty-grid" role="group" aria-label="Quantidade">' + qtyButtons + "</div>" +
+            '<p class="step-label">2. Quantidade (toque em − e +)</p>' +
+            qtyStepper +
             divideHtml +
             '<div class="preview">' +
               '<div class="flow"><span id="previewFrom"></span><span class="arrow" id="previewArrow">→</span><span id="previewResult"></span></div>' +
@@ -1842,10 +2071,11 @@
           modalBox.querySelectorAll("[data-product]").forEach(function (b) {
             b.classList.toggle("selected", b.getAttribute("data-product") === pending.productId);
           });
-          modalBox.querySelectorAll("[data-qty]").forEach(function (b) {
-            var q = parseInt(b.getAttribute("data-qty"), 10);
-            b.disabled = !isAdd && q > current;
-            b.classList.toggle("selected", q === pending.qty);
+          var qtyNum = document.getElementById("qtyStepperNum");
+          if (qtyNum) qtyNum.textContent = pending.qty;
+          modalBox.querySelectorAll("[data-qty-step]").forEach(function (b) {
+            var step = parseInt(b.getAttribute("data-qty-step"), 10);
+            b.disabled = step < 0 ? pending.qty <= 1 : (!isAdd && pending.qty >= current) || pending.qty >= 99;
           });
 
           var divideToggle = document.getElementById("divideToggle");
@@ -2342,9 +2572,13 @@
             updateQuantityPreview();
             return;
           }
-          var qtyBtn = ev.target.closest("[data-qty]");
-          if (qtyBtn && !qtyBtn.disabled && pending && (pending.kind === "add" || pending.kind === "remove")) {
-            pending.qty = parseInt(qtyBtn.getAttribute("data-qty"), 10);
+          var qtyStepBtn = ev.target.closest("[data-qty-step]");
+          if (qtyStepBtn && !qtyStepBtn.disabled && pending && (pending.kind === "add" || pending.kind === "remove")) {
+            var personForQty = findPerson(pending.personId);
+            var maxQty = pending.kind === "remove" && personForQty
+              ? Math.max(1, countOf(personForQty, pending.productId)) : 99;
+            pending.qty = Math.min(maxQty, Math.max(1,
+              pending.qty + parseInt(qtyStepBtn.getAttribute("data-qty-step"), 10)));
             updateQuantityPreview();
             return;
           }
@@ -2398,10 +2632,51 @@
           if (ev.target === overlay) closeModal();
         });
         document.addEventListener("keydown", function (ev) {
-          if (ev.key === "Escape" && overlay.classList.contains("open")) closeModal();
+          if (ev.key !== "Escape") return;
+          if (overlay.classList.contains("open")) closeModal();
+          else if (individualPersonId) closePersonAccount();
         });
 
         /* ---------- Pessoas ---------- */
+
+        document.getElementById("sumsList").addEventListener("click", function (ev) {
+          if (isLocked() || overlay.classList.contains("open")) return;
+          var btn = ev.target.closest("[data-open-person]");
+          if (btn) openPersonAccount(btn.getAttribute("data-open-person"));
+        });
+
+        personAccountInner.addEventListener("click", function (ev) {
+          if (overlay.classList.contains("open")) return;
+          if (ev.target.closest("[data-pa-back]")) { closePersonAccount(); return; }
+          var stepBtn = ev.target.closest("[data-pa-step]");
+          if (stepBtn && !stepBtn.disabled) {
+            adjustPersonItem(stepBtn.getAttribute("data-product"),
+              parseInt(stepBtn.getAttribute("data-pa-step"), 10));
+            return;
+          }
+          if (ev.target.closest("[data-pa-paid]")) {
+            var person = findPerson(individualPersonId);
+            if (person) openPaidModal(person); // confirmação de sempre, por cima
+            return;
+          }
+          var undo = ev.target.closest("[data-pa-undo]");
+          if (undo && !undo.disabled) undoBtn.click();
+        });
+        personAccountInner.addEventListener("input", function (ev) {
+          if (ev.target.id !== "paNoteInput") return;
+          var person = findPerson(individualPersonId);
+          if (!person) return;
+          person.note = ev.target.value;
+          saveState();
+          var sumsNote = document.querySelector('[data-sums-note-for="' + person.id + '"]');
+          if (sumsNote) {
+            var trimmed = ev.target.value.trim();
+            sumsNote.textContent = trimmed ? "Obs.: " + trimmed : "";
+            sumsNote.style.display = trimmed ? "block" : "none";
+          }
+          var cardNote = peopleList.querySelector('[data-note-for="' + person.id + '"]');
+          if (cardNote) cardNote.value = ev.target.value;
+        });
 
         peopleList.addEventListener("click", function (ev) {
           if (isLocked() || overlay.classList.contains("open")) return;
